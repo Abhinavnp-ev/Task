@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Disease Detector</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f9fafb; color:#333; }
+    header, footer { background:#fff; border-bottom:1px solid #ddd; }
+    header { padding:15px 20px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:18px; }
+    nav button { margin-left:10px; background:none; border:none; cursor:pointer; font-size:14px; }
+    main { max-width:1000px; margin:20px auto; padding:0 20px; }
+    .card { background:#fff; padding:20px; margin-bottom:20px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1); }
+    .hidden { display:none; }
+    .upload-box { border:2px dashed #ccc; padding:40px; text-align:center; border-radius:8px; cursor:pointer; }
+    .btn { padding:8px 14px; border-radius:4px; cursor:pointer; border:none; }
+    .btn-primary { background:#4f46e5; color:#fff; }
+    .btn-secondary { background:#eee; }
+    footer { padding:15px 20px; text-align:center; border-top:1px solid #ddd; margin-top:30px; font-size:13px; color:#555; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Skin Disease Detector</h1><small>Quick, private, and reliable screening</small></div>
+    <nav>
+      <button onclick="showPage('home')">Home</button>
+      <button onclick="showPage('upload')">Upload</button>
+      <button onclick="showPage('library')">Library</button>
+      <button onclick="showPage('about')">About</button>
+      <button onclick="showPage('contact')">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="home" class="card">
+      <h2>Welcome</h2>
+      <p>Upload a skin image and get instant preliminary results.</p>
+      <h3>Why It's Important</h3>
+      <ul>
+        <li>Early detection saves lives</li>
+        <li>Accessible anywhere, anytime</li>
+        <li>Saves time and cost</li>
+        <li>Builds awareness & prevention</li>
+        <li>Peace of mind with quick guidance</li>
+      </ul>
+      <button class="btn btn-primary" onclick="showPage('upload')">Get Started</button>
+    </section>
+
+    <!-- Upload -->
+    <section id="upload" class="card hidden">
+      <h2>Upload an Image</h2>
+      <label class="upload-box">
+        <input type="file" accept="image/*" id="fileInput" style="display:none" onchange="handleUpload(event)">
+        <div>Click to upload a skin image</div>
+      </label>
+      <div id="uploadGuidelines" style="margin-top:15px; font-size:14px;">
+        <strong>Guidelines:</strong>
+        <ul>
+          <li>Use natural light and avoid glare</li>
+          <li>Take a clear, focused close-up</li>
+          <li>Avoid including personal features</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="card hidden">
+      <h2>Analysis Result</h2>
+      <div id="resultContent">No result yet.</div>
+      <button class="btn btn-primary" onclick="downloadReport()">Download Report</button>
+    </section>
+
+    <!-- Library -->
+    <section id="library" class="card hidden">
+      <h2>Common Skin Conditions</h2>
+      <ul>
+        <li><strong>Acne:</strong> Pustules and comedones. Prevention: hygiene, avoid oily cosmetics.</li>
+        <li><strong>Eczema:</strong> Itchy patches. Prevention: moisturize, avoid triggers.</li>
+        <li><strong>Psoriasis:</strong> Scaly plaques. Prevention: manage stress, follow treatment.</li>
+        <li><strong>Suspicious lesion:</strong> Changing mole. Prevention: sun protection, regular checks.</li>
+      </ul>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="card hidden">
+      <h2>About Us</h2>
+      <p>We use AI combined with dermatology expertise to help in early detection of skin issues. This is a supportive tool and not a medical device.</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card hidden">
+      <h2>Contact</h2>
+      <form onsubmit="alert('Message sent! (demo)'); return false;">
+        <input type="text" placeholder="Your Name" required style="display:block;width:100%;margin-bottom:10px;padding:8px;">
+        <input type="email" placeholder="Your Email" required style="display:block;width:100%;margin-bottom:10px;padding:8px;">
+        <textarea placeholder="Message" required style="display:block;width:100%;margin-bottom:10px;padding:8px;"></textarea>
+        <button class="btn btn-primary">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Skin Disease Detector | Not a substitute for medical advice.
+  </footer>
+
+  <script>
+    const pages = ["home","upload","result","library","about","contact"];
+    function showPage(id) {
+      pages.forEach(p => document.getElementById(p).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function analyze(fileName) {
+      let condition = "Benign lesion";
+      let confidence = 78;
+      if (fileName.includes("acne")) { condition = "Acne"; confidence=87; }
+      else if (fileName.includes("eczema")) { condition = "Eczema"; confidence=81; }
+      else if (fileName.includes("psoriasis")) { condition = "Psoriasis"; confidence=75; }
+      else if (fileName.includes("mole")) { condition = "Suspicious lesion (possible melanoma)"; confidence=65; }
+      return { condition, confidence };
+    }
+
+    let currentResult = null;
+    function handleUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const {condition, confidence} = analyze(file.name.toLowerCase());
+      currentResult = { fileName:file.name, condition, confidence, date:new Date() };
+      document.getElementById("resultContent").innerHTML =
+        `<p><strong>File:</strong> ${file.name}</p>
+         <p><strong>Condition:</strong> ${condition}</p>
+         <p><strong>Confidence:</strong> ${confidence}%</p>`;
+      showPage('result');
+    }
+
+    function downloadReport() {
+      if (!currentResult) return alert("No report to download");
+      const text = `Report - Skin Disease Detector\n\nFile: ${currentResult.fileName}\nCondition: ${currentResult.condition}\nConfidence: ${currentResult.confidence}%\nDate: ${currentResult.date}`;
+      const blob = new Blob([text], {type:"text/plain"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "report.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("year").innerText = new Date().getFullYear();
+  </script>
+</body>
+</html>

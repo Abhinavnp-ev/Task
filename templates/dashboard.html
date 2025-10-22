@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Derma-Scan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .hero-bg {
+      background-image: url('image-hero-background.png');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#639995",
+            "background-light": "#FFFFFF",
+            "background-dark": "#1A202C",
+            "text-light": "#374151",
+            "text-dark": "#E2E8F0",
+          },
+          fontFamily: {
+            display: ["Poppins", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.5rem",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark">
+<div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+<header class="flex justify-between items-center py-4">
+<div class="flex items-center space-x-2">
+<span class="material-icons-outlined text-primary text-3xl">bubble_chart</span>
+<span class="font-bold text-xl text-gray-800 dark:text-white">DERMA-SCAN</span>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary font-semibold border-b-2 border-primary pb-1" href="#">Home</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="{{ url_for('about_us') }}">About Us</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">How It Works</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">AI Scanner</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Contact</a>
+<a href="{{ url_for('logout') }}" 
+   onclick="return confirm('Are you sure you want to log out?');"
+   class="bg-primary text-white px-4 py-2 rounded-md font-semibold hover:bg-opacity-90 transition">
+   Logout
+</a>
+</nav>
+<button class="md:hidden">
+<span class="material-icons-outlined text-gray-800 dark:text-white">menu</span>
+</button>
+</header>
+<main>
+<section class="relative hero-bg rounded-lg mt-8 p-12 text-white overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-90"></div>
+<div class="relative flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 space-y-6">
+<h1 class="text-4xl lg:text-5xl font-bold">EARLY DETECTION FOR HEALTHIER SKIN</h1>
+<p class="text-lg">Your intelligent partner in dermatological screening</p>
+<div class="flex space-x-4">
+<button class="bg-white text-primary px-6 py-2 rounded-md font-semibold hover:bg-gray-100 transition">LAUNCH AI SCANNER</button>
+<button class="border border-white text-white px-6 py-2 rounded-md font-semibold hover:bg-white hover:text-primary transition">LEARN MORE</button>
+</div>
+</div>
+<div class="md:w-1/2 mt-8 md:mt-0 flex justify-end">
+<img alt="A woman touching her face with clear skin" class="rounded-lg object-cover h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8JPSYc-J3OQYmFLXiLBr1Uh4adZWpjYiBRRWG96SiO2newzsdekh-n5w-fwOkZrcSmPK5qHZrB2QimPs3NySK-D1CJb22C9Olyr9ZYDhqzaSV-q1HHdyOd4yUJVYiFhdQ_pbwTLs4Uy52vxmTyrlnjmjaPdld2r8serMxnric_dPZyim_x3WFalza-QfZ5-7JNaUQHkiFo4aY45KWolxzlaIrP0zHPQ8twi8mIs9b_ujle73PJ1R6bvjHhJ8Al2_k6F-im-PpZg"/>
+</div>
+</div>
+</section>
+<section class="py-16">
+<div class="grid md:grid-cols-3 gap-8 text-center">
+<div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
+<div class="flex justify-center mb-4">
+<div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-full">
+<span class="material-icons-outlined text-primary text-4xl">photo_camera</span>
+</div>
+</div>
+<a href="{{ url_for('upload_photo') }}">
+<h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">UPLOAD PHOTO</h3>
+<p class="text-gray-600 dark:text-gray-300">Snap or upload of image of your skin concern</p>
+</a>
+</div>
+<div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
+<div class="flex justify-center mb-4">
+<div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-full">
+<span class="material-icons-outlined text-primary text-4xl">psychology</span>
+</div>
+</div>
+<h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">AI ANALYSIS</h3>
+<p class="text-gray-600 dark:text-gray-300">Our algorithm analyses for irregularities</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md">
+<div class="flex justify-center mb-4">
+<div class="bg-gray-100 dark:bg-gray-700 p-4 rounded-full">
+<span class="material-icons-outlined text-primary text-4xl">verified</span>
+</div>
+</div>
+<h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">INSTANT RESULTS</h3>
+<p class="text-gray-600 dark:text-gray-300">Receive preliminary insights and recommendations</p>
+</div>
+</div>
+</section>
+<section class="py-16">
+<h2 class="text-3xl font-bold text-center mb-12 text-gray-800 dark:text-white">Testimonials</h2>
+<div class="grid md:grid-cols-3 gap-8 text-center">
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg">
+<img alt="A smiling man" class="w-24 h-24 rounded-full mx-auto -mt-12 border-4 border-white dark:border-gray-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoYL68fvVyscdW9ckpyxwgRShJ9SNhlDxPbuxIQqGzDWsEgo97ZX5sTgo7owKhlQNtuOn3pdk1ILFH_eXA0mQqkOAyCDaCwLjVnUXzPwN1Hu9BS8xczEnLbd8jGx8liMUd-sTQ4UN9WNqyHnGR4_pd2RMiASjSv0_vD98zrDhAvQlRsENg6OrdozxZkRhtwxMjJzDgxvoK_tnbYD0_ELBhw8HiopSaskE4pqmQZ1397EOf2IIE8dclZ-W_Y3OG0AVcPwH7RGtNLA"/>
+<p class="text-gray-600 dark:text-gray-300 mt-4 italic">"DERMA SCAN gave me peace of mind!"</p>
+<p class="font-semibold mt-2 text-gray-800 dark:text-white">- Sarah K.</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg">
+<img alt="A smiling man" class="w-24 h-24 rounded-full mx-auto -mt-12 border-4 border-white dark:border-gray-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx6iUeoKVngKcQfUWHEygrL21oUkaZKPPqeh3QGk20ssYHpCkKLx_TgYzViSZ4UqHJmhzFpzXX1PJEZzRHX6DBI9vzr6Vs_aH8Q_rtb9kINMQq8BJRZ_Qnk0whiFuFCiZeap2kJA6CLgA9L6EO3bxc0zvxCD5S9q533qR-XcHHqt-aLy6iejotRnd2f26JDC3QViKqnxLerxvnJi13Sd7sc2ck1yocBwYk30lsD09qRmcf6mNadDb9GpOFhoiUJBdxAn6gccuquw"/>
+<p class="text-gray-600 dark:text-gray-300 mt-4 italic">"Easy of a use and incredibly helpful."</p>
+<p class="font-semibold mt-2 text-gray-800 dark:text-white">- John D.</p>
+</div>
+<div class="bg-white dark:bg-gray-800 p-6 rounded-lg">
+<img alt="A smiling man" class="w-24 h-24 rounded-full mx-auto -mt-12 border-4 border-white dark:border-gray-800" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1eN0va4UuffaxiXl_mnUuPHxfZ4CJk5MQEwx0sQ9qmiWyJPVcTXpZTNA-uKgXW936zooOVKhBGzueJiSGTJUtt3BSzpeTs_mtuoBedH0Y7CxjnOgb_fl08m10l_jgc3QHMaIRgEHl0yLdFCMZdbCH3HmQBvK0kvkBgyAdkUjWSK8tlCFym-kfceWJMI8JhyC2eAxDoGQdZDoKsgF_ZNPuOdJd58lsG4s_wBgIgsBIThM_f3AxQa2w1WToCuu0bVsY3RziGTfLhg"/>
+<p class="text-gray-600 dark:text-gray-300 mt-4 italic">"A revolutionary tool for skin health."</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white dark:bg-gray-800 mt-16 py-8 px-8 rounded-lg">
+<div class="grid md:grid-cols-4 gap-8">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center space-x-2">
+<span class="material-icons-outlined text-primary text-3xl">bubble_chart</span>
+<span class="font-bold text-xl text-gray-800 dark:text-white">DERMA-SCAN</span>
+</div>
+<p class="text-gray-500 dark:text-gray-400 mt-4 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+</div>
+<div class="col-span-1">
+<a class="block text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Privacy Policy</a>
+<a class="block mt-2 text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">Terms of Service</a>
+<a class="block mt-2 text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">FAQ</a>
+</div>
+<div class="flex space-x-4 mt-4">
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+<svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+<svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+<svg aria-hidden="true" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.237 2.636 7.855 6.356 9.312-.062-.265-.094-.654.042-1.019.128-.532.868-3.668.868-3.668s-.217-.433-.217-.916c0-1.002.582-1.752 1.31-1.752.617 0 .916.46.916.999 0 .608-.393 1.514-.593 2.351-.158.679.337 1.233.996 1.233 1.196 0 2.107-1.272 2.107-3.111 0-1.631-1.162-2.822-2.583-2.822-1.782 0-2.873 1.341-2.873 2.735 0 .587.217 1.226.49 1.58.053.069.062.124.042.195-.053.181-.178.71-.217.868-.053.217-.236.265-.433.158-1.554-.83-2.529-2.812-2.529-4.778 0-2.483 1.843-4.57 5.097-4.57 2.684 0 4.733 1.911 4.733 4.298 0 2.709-1.71 4.887-4.07 4.887-1.341 0-2.33-.689-2.735-1.488 0 0-.582 2.228-.71 2.735-.226.888-.679 1.954-1.019 2.646A10.004 10.004 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>
+{% endblock %}

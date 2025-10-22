@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Derma-Scan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography">
+</script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#63b3ab",
+              "background-light": "#ffffff",
+              "background-dark": "#1a202c",
+              "text-light": "#4a5568",
+              "text-dark": "#e2e8f0",
+              "card-light": "#f7fafc",
+              "card-dark": "#2d3748",
+              "border-light": "#e2e8f0",
+              "border-dark": "#4a5568",
+            },
+            fontFamily: {
+              sans: ["'Inter'", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+            },
+          },
+        },
+      };
+    </script>
+    
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+</head>
+<body class="bg-gray-100 dark:bg-background-dark font-sans">
+<div class="container mx-auto p-4 md:p-8">
+<div class="bg-background-light dark:bg-card-dark rounded-lg shadow-lg">
+<header class="flex justify-between items-center p-6 border-b border-border-light dark:border-border-dark">
+<div class="flex items-center space-x-2">
+<img alt="Derma-Scan logo" class="h-8 w-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB6pthCgkfgAbzuBnXACmdXyRc0Rd_lRdHzhniRGt8AsiReeSC_JUaEhjfkGJGo3YXkj0IIfhVnIREY1Vg2M0bfKOA0tQNB5MhxgGDoVyAnUvgexHHTDMedzjyNl5nFbw2-lAxom8T-M0-3FsN2Y7vw_cO6FwfUhdGw24QQDSP497TcaOlo34__AZvslV8JNXpKDJEgiggjt59vAkHBabD5uGOj6PJ6VIMFbvzb8sfg9WLAtO_SaJQQstJro6VckmWFTgP76SQURCJ"/>
+<span class="text-2xl font-bold text-gray-800 dark:text-white">DERMA-SCAN</span>
+</div>
+<div class="flex items-center space-x-3">
+<div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+<div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+<div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-text-light dark:text-text-dark hover:text-primary" href="{{ url_for('home') }}">Home</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary" href="{{ url_for('about_us') }}">About Us</a>
+<a class="text-text-light dark:text-text-dark hover:text-primary" href="#">How It Works</a>
+</nav>
+</header>
+<main>
+<div class="bg-primary/20 dark:bg-primary/10 p-8 md:p-12">
+<div class="flex flex-col md:flex-row items-center justify-between">
+<div class="md:w-1/2 text-center md:text-left">
+<h1 class="text-3xl md:text-5xl font-bold text-gray-800 dark:text-white">UPLOAD PHOTOS FOR ANALYSIS</h1>
+<p class="mt-4 text-lg text-text-light dark:text-text-dark">Select intelligent image of your skin concern for for skin screening</p>
+</div>
+<div class="md:w-1/2 mt-8 md:mt-0 flex justify-center">
+<img alt="Phone with magnifying glass analyzing skin" class="max-w-xs md:max-w-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl5bxUepPVhaUAaYncuVb57Gh1t1rUilrLZCFANx3wnH7Wcn7SOctPRJUyTJDG9jybt7T2DyY5WIN78SM403uuWPVgQe7RkOZ_0YTYhAsE8D67HhqGeuqK6ysFVPkqhN8YbcCJPbbp1Oxsc3UQA-WdyJDNWuivBvfg7RGQgxbT2Hll7vTDiNHK09ATwEtIUN2JQfvl3WxX2I2Yo_W-n7a4Hke5_pXSClPVx3HGKFdXxevfsRWukhyxLkH5S3Cz-b7H713ENVl6qjUt"/>
+</div>
+</div>
+</div>
+<div class="p-8">
+<div class="border-2 border-dashed border-border-light dark:border-border-dark rounded-lg p-8 text-center bg-card-light dark:bg-card-dark">
+<div class="flex justify-center mb-4">
+<div class="bg-primary/20 rounded-full p-4">
+<span class="material-icons text-primary text-4xl">camera_alt</span>
+</div>
+</div id="dropZone">
+<input type="file" id="fileInput" class="hidden" accept=".jpg,.jpeg,.png,.heic" multiple />
+<p class="text-xl font-semibold text-gray-700 dark:text-gray-300">Drag &amp; Drop Files Here</p>
+<p class="text-gray-500 dark:text-gray-400 my-2">or</p>
+<button id="browseBtn" class="bg-primary text-white px-6 py-2 rounded-md font-semibold hover:bg-primary/90">Browse Files</button>
+</div>
+<p class="text-center mt-4 text-sm text-gray-500 dark:text-gray-400">Supported formats: JPG, PNG, HEIC. Max size: 10MB</p>
+</div>
+<div class="p-8">
+<h2 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-4">Uploaded Images</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+<div class="relative">
+<img alt="Skin lesion 1" class="rounded-lg w-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh0yokU_I4SfFs_rhT6W6r0gT2Pc8cKFlpPQNhYRr3spq08obi2z8XSzrXqBa01eqOOD0CLKEsq5Pf7LEvBX_zabfNvnppaE_EZ3L3d4CWUUXyR4LAm55IMc-adUHyUHVjZi9XHZfGhrlaqEsJYMciHYEWod_L2DvahHHb7sj0IQLP654yPteigWhUmVFX5sOD1XHJLZHh3PArL6u2ObqYq-AoI9iaKQE8bL5io8KxhCereBLXPEgdF7kgHxEq503MCzlzp-GPfAwd"/>
+<div class="absolute top-2 right-2 bg-green-500 rounded-full p-1">
+<span class="material-icons text-white text-sm">check</span>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-sm text-gray-600 dark:text-gray-400">skin_lesion.1.jpg</span>
+<button class="text-gray-500 hover:text-red-500">
+<span class="material-icons">delete</span>
+</button>
+</div>
+</div>
+
+<div class="relative">
+<img alt="Skin lesion 2" class="rounded-lg w-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqkB1Q3eR7gh4hAFn26kx3Ioc4fYPZJ9UFkbXxddckj4AXpcnUHkKdk1bplrzcvJMUhy1AXyiobIpJKWvHLmCgHKC9x_dgslH8SjADR0YKiogVb_aedJ155jdd3YANmBj7Yzh4xGSASME9pcQkPI5Y1-w4-3PzlAAonXyxdrwrIdhaE-qYuqIfqQX_DVJc54RQMxyTzanzbo8shXdg3uqd1TzSKdyu3IMfQV43WTPKF69anFi3Z_B4snH4D7PphcJZ-jNLzLCiJdgb"/>
+<div class="absolute top-2 right-2 bg-green-500 rounded-full p-1">
+<span class="material-icons text-white text-sm">check</span>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-sm text-gray-600 dark:text-gray-400">skin_lesion.1.jpg</span>
+<button class="text-gray-500 hover:text-red-500">
+<span class="material-icons">delete</span>
+</button>
+</div>
+</div>
+<div class="flex justify-center">
+<button class="bg-primary text-white px-10 py-4 rounded-md font-bold text-lg hover:bg-primary/90">START ANALYSIS</button>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-card-light dark:bg-card-dark p-8 border-t border-border-light dark:border-border-dark">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="md:col-span-1">
+<div class="flex items-center space-x-2 mb-4">
+<img alt="Derma-Scan logo" class="h-8 w-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP5cRynw80jzhRB6Ed1IWMBnLwvSWN18Ukj8LkBRgnmjG35nbBM2F7mHTR6WHGGm-vMiMSJLmiEHbNDEBIgK2_PQIsZsINe3sPIJyvJOCIlvgKxu9wmgGOQESUwfVaN1IUy2F29a92yZ0x-sqKaDVqGhcd9SRZaB8SQp-Ne1LDcohhRQ_SFkR1JfXD2h_wsZQY1cV4v2Ia5LOLKq8Zb1GHWgjmJOcIt8La7_krlRwYnCigxtfHNnYDkLzMGHuZprNdGJGdVjIUs6cC"/>
+<span class="text-xl font-bold text-gray-800 dark:text-white">DERMA-SCAN</span>
+</div>
+</div>
+<div class="md:col-span-2 flex justify-around">
+<div>
+<h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-2"></h3>
+<ul class="space-y-2">
+<li><a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary" href="#">Privacy Policy</a></li>
+<li><a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-semibold text-gray-700 dark:text-gray-300 mb-2"></h3>
+<ul class="space-y-2">
+<li><a class="text-sm text-gray-500 dark:text-gray-400 hover:text-primary" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="md:col-span-1">
+<div class="flex space-x-4 mt-4">
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path></svg>
+</a>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary" href="#">
+<svg aria-hidden="true" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M12.012 2.25c-5.385 0-9.762 4.377-9.762 9.762s4.377 9.762 9.762 9.762 9.762-4.377 9.762-9.762S17.397 2.25 12.012 2.25zM9.25 10.344a.75.75 0 10-1.5 0v3.312a.75.75 0 001.5 0v-3.312zM12.012 8.594a1.125 1.125 0 100 2.25 1.125 1.125 0 000-2.25zm1.262 1.75a.75.75 0 10-1.5 0v3.312a.75.75 0 001.5 0v-3.312z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const browseBtn = document.getElementById('browseBtn');
+  const dropZone = document.getElementById('dropZone');
+
+  // When "Browse Files" is clicked
+  browseBtn.addEventListener('click', () => fileInput.click());
+
+  // When files are selected from dialog
+  fileInput.addEventListener('change', (e) => {
+    handleFiles(e.target.files);
+  });
+
+  // Highlight drop zone on drag
+  ['dragenter', 'dragover'].forEach(eventName => {
+    dropZone.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.add('bg-primary/10');
+    });
+  });
+
+  // Remove highlight
+  ['dragleave', 'drop'].forEach(eventName => {
+    dropZone.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dropZone.classList.remove('bg-primary/10');
+    });
+  });
+
+  // Handle dropped files
+  dropZone.addEventListener('drop', (e) => {
+    const files = e.dataTransfer.files;
+    handleFiles(files);
+  });
+
+  // Read files using FileReader
+  function handleFiles(files) {
+    [...files].forEach(file => {
+      if (!file.type.startsWith('image/')) {
+        alert('Only image files are allowed');
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        alert('File size exceeds 10MB limit');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = document.createElement('img');
+        img.src = event.target.result;
+        img.alt = file.name;
+        img.className = 'rounded-lg w-full mt-4';
+        dropZone.appendChild(img); // You can change where to show the image
+        console.log('File loaded:', file.name);
+      };
+      reader.readAsDataURL(file); // Read as image data
+    });
+  }
+</script>
+
+</body></html>

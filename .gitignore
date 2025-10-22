@@ -1,0 +1,66 @@
+venv
+instance
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# Flask instance folder (contains runtime files)
+instance/
+*.db
+*.sqlite3
+
+# Configuration files
+*.env
+.env
+*.ini
+*.cfg
+
+# Logs
+*.log
+
+# Compiled C extensions
+*.so
+
+# PyInstaller
+*.spec
+dist/
+build/
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+
+# IDE / Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS / Windows files
+.DS_Store
+Thumbs.db
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints
+
+# Temporary files
+*.tmp
+*.bak
+
+# Flask specific cache files
+flask_session/
